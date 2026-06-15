@@ -1,0 +1,593 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#EDEEF2;
+  --card:#fff;
+  --card-b:#D8DCE6;
+  --card-bh:#A8B0C4;
+  --text:#1A2236;
+  --muted:#556080;
+  --rlg:18px;
+  --rmd:12px;
+  --sans:'Public Sans',system-ui,sans-serif;
+  --mono:'Fira Code',monospace;
+  --dr-bg:#282a36;
+  --dr-line:#21222c;
+  --dr-gutter:#44475a;
+  --dr-comment:#6272a4;
+  --dr-cyan:#8be9fd;
+  --dr-green:#50fa7b;
+  --dr-orange:#ffb86c;
+  --dr-pink:#ff79c6;
+  --dr-purple:#bd93f9;
+  --dr-red:#ff5555;
+  --dr-yellow:#f1fa8c;
+  --dr-fg:#f8f8f2;
+}
+html,body{min-height:100%;font-family:var(--sans);background:var(--bg);color:var(--text);}
+body{padding:0 0 3rem;}
+
+/* HEADER */
+.site-header{
+  background:var(--dr-bg);
+  padding:3rem 1.5rem 2.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #44475a;
+}
+.halo{
+  position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:500px;height:260px;
+  background:radial-gradient(ellipse at center,#bd93f940 0%,transparent 70%);
+  pointer-events:none;
+}
+.halo2{
+  position:absolute;bottom:-40px;right:-60px;
+  width:320px;height:200px;
+  background:radial-gradient(ellipse at center,#8be9fd18 0%,transparent 70%);
+  pointer-events:none;
+}
+.header-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#44475a;color:#8be9fd;
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 14px;border-radius:99px;margin-bottom:18px;
+  border:1px solid #6272a450;font-family:var(--sans);
+}
+.site-header h1{
+  font-family:var(--sans);font-size:2.4rem;font-weight:700;
+  color:var(--dr-fg);letter-spacing:-.02em;margin-bottom:8px;line-height:1.15;
+}
+.site-header h1 em{color:var(--dr-purple);font-style:normal;}
+.site-header .sub{font-size:.95rem;color:var(--dr-comment);margin-bottom:24px;font-weight:400;}
+.header-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;}
+.pill{
+  font-family:var(--mono);font-size:11.5px;
+  padding:4px 12px;border-radius:99px;
+  background:#21222c;border:1px solid #44475a;
+}
+.pill.kw{color:var(--dr-pink);}
+.pill.op{color:var(--dr-cyan);}
+.pill.fn{color:var(--dr-green);}
+.pill.pbl{color:var(--dr-orange);}
+.prog-row{display:flex;align-items:center;gap:14px;justify-content:center;}
+.prog-track{height:6px;background:#44475a;border-radius:99px;width:220px;overflow:hidden;}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--dr-purple),var(--dr-cyan));border-radius:99px;transition:width .4s;}
+.prog-txt{font-size:.82rem;color:var(--dr-comment);font-family:var(--mono);}
+
+/* WRAP */
+.wrap{max-width:680px;margin:0 auto;padding:2rem 1rem 0;}
+
+/* CARD */
+.card{
+  background:var(--card);border:1px solid var(--card-b);
+  border-radius:var(--rlg);padding:1.5rem 1.6rem;margin-bottom:16px;
+  box-shadow:0 4px 18px rgba(26,34,54,.07);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--card-bh);box-shadow:0 10px 30px rgba(26,34,54,.11);}
+.card-top{display:flex;align-items:flex-start;gap:14px;}
+.num-c{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;background:#EAF3DE;color:#3B6D11;
+  border:1.5px solid #C0DD97;
+}
+.num-c.pbl{background:#FAEEDA;color:#854F0B;border-color:#FAC775;}
+.meta{flex:1;}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.tag{font-size:11px;padding:3px 10px;border-radius:99px;font-weight:500;}
+.tag.js{background:#E6F1FB;color:#185FA5;}
+.tag.pbl-t{background:#FAEEDA;color:#854F0B;}
+.tag.lo{background:#EEEDFE;color:#3C3489;}
+.tag.def{background:#F0F2F7;color:var(--muted);}
+.q-title{font-size:.98rem;font-weight:600;color:var(--text);line-height:1.55;}
+.btn-row{display:flex;gap:8px;margin-top:14px;}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.85rem;font-weight:500;padding:8px 16px;
+  border-radius:var(--rmd);cursor:pointer;
+  font-family:var(--sans);border:1.5px solid;
+  background:transparent;transition:all .16s;
+}
+.btn-code{border-color:#B5D4F4;color:#185FA5;}
+.btn-code:hover,.btn-code.on{background:#E6F1FB;}
+.btn-ex{border-color:#C0DD97;color:#3B6D11;}
+.btn-ex:hover,.btn-ex.on{background:#EAF3DE;}
+
+/* PANELS */
+.panel{display:none;margin-top:12px;border-radius:var(--rmd);overflow:hidden;}
+.panel.open{display:block;}
+
+/* CODE PANEL — full Dracula */
+.code-wrap{background:var(--dr-bg);border:1px solid var(--dr-gutter);}
+.code-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--dr-line);padding:10px 16px;border-bottom:1px solid var(--dr-gutter);
+}
+.mac-dots{display:flex;gap:6px;align-items:center;}
+.dot{width:12px;height:12px;border-radius:50%;}
+.dr{background:#ff5555;} .dy{background:#f1fa8c;} .dg{background:#50fa7b;}
+.lang-badge{
+  font-family:var(--mono);font-size:11px;color:var(--dr-comment);
+  background:#282a36;padding:2px 10px;border-radius:99px;border:1px solid var(--dr-gutter);
+}
+pre{
+  font-family:var(--mono);font-size:.85rem;line-height:1.9;
+  padding:20px;background:var(--dr-bg);color:var(--dr-fg);
+  white-space:pre-wrap;word-break:break-word;
+}
+/* tokens */
+.kw{color:#ff79c6;}          /* keywords */
+.fn{color:#50fa7b;}          /* functions */
+.str{color:#f1fa8c;}         /* strings */
+.num{color:#bd93f9;}         /* numbers */
+.cm{color:#6272a4;font-style:italic;} /* comments */
+.cn{color:#8be9fd;}          /* console / built-ins */
+.op{color:#ff79c6;}          /* operators: ===, &&, ||, ! */
+.bool{color:#bd93f9;}        /* true / false / null */
+.prop{color:#50fa7b;}        /* .log .trim .toFixed */
+.punc{color:#f8f8f2;}        /* punctuation */
+
+/* EXPLAIN PANEL */
+.ex-panel{background:#EAF3DE;border-left:4px solid #639922;padding:14px 16px;}
+.ex-panel p{font-size:.93rem;color:#1e3d0a;line-height:1.8;font-family:var(--sans);}
+</style>
+
+<header class="site-header">
+  <div class="halo"></div><div class="halo2"></div>
+  <div class="header-eyebrow"><i class="ti ti-school" aria-hidden="true"></i> Senac · JavaScript</div>
+  <h1>exercícios <em>if / else</em></h1>
+  <p class="sub">20 questões com gabarito, código comentado e explicação</p>
+  <div class="header-pills">
+    <span class="pill kw">if / else</span>
+    <span class="pill op">&amp;&amp; / ||</span>
+    <span class="pill op">! / ===</span>
+    <span class="pill fn">% módulo</span>
+    <span class="pill fn">.trim()</span>
+    <span class="pill pbl">PBL</span>
+  </div>
+  <div class="prog-row">
+    <div class="prog-track"><div class="prog-fill" id="prog"></div></div>
+    <span class="prog-txt" id="prog-txt">0 / 40</span>
+  </div>
+</header>
+
+<div class="wrap" id="cards"></div>
+
+<script>
+const qs=[
+{n:1,pbl:false,title:"Sistema de cinema — preço por faixa etária",tags:["JS","faixas"],
+code:`let idade = 25;
+let preco;
+
+if (idade < 12) {
+  preco = 15.00;
+} else if (idade <= 24) {
+  preco = 20.00;
+} else if (idade < 60) {
+  preco = 35.00;
+} else {
+  preco = 17.50;
+}
+
+console.log(\`Preço: R$\${preco.toFixed(2)}\`);`,
+ex:"Usamos if/else encadeados do menor ao maior. O else if (idade <= 24) já sabe que a idade é >= 12, pois o if anterior falhou. Sempre verifique do mais restritivo para o mais amplo."},
+
+{n:2,pbl:false,title:"Sensor de temperatura industrial com alerta de vapor",tags:["JS","lógica"],
+code:`let temperatura = 100;
+let status;
+
+if (temperatura < 0) {
+  status = "Congelante";
+} else if (temperatura <= 15) {
+  status = "Resfriado";
+} else if (temperatura <= 30) {
+  status = "Ideal";
+} else {
+  status = "Superaquecimento";
+}
+
+console.log(status);
+
+if (temperatura === 100) {
+  console.log("Perigo: Vapor");
+}`,
+ex:"O alerta de Vapor é verificado com um if independente, pois ocorre junto de outra classificação. O === garante comparação estrita de valor e tipo."},
+
+{n:3,pbl:false,title:"Aprovação escolar com recuperação",tags:["JS","&&"],
+code:`let media = 6.0;
+let frequencia = 80;
+
+if (media >= 7 && frequencia >= 75) {
+  console.log("Aprovado");
+} else if (media >= 5 && media < 7 && frequencia >= 75) {
+  console.log("Recuperação");
+} else {
+  console.log("Reprovado");
+}`,
+ex:"O && exige que AMBAS as condições sejam verdadeiras. Verificamos Aprovado primeiro (mais restritivo), depois Recuperação. O else final captura todos os reprovados."},
+
+{n:4,pbl:true,title:"[PBL] Análise de crédito — Fintech",tags:["PBL","&&","booleanos"],
+code:`let salario = 3000;
+let valorParcela = 800;
+let tempoEmpresa = 8;
+
+if (tempoEmpresa < 6) {
+  console.log("Negado: tempo insuficiente");
+} else if (valorParcela > salario * 0.3) {
+  console.log("Negado: parcela acima de 30%");
+} else {
+  console.log("Crédito aprovado!");
+}`,
+ex:"A verificação de tempo vem primeiro — é a condição eliminatória automática. Depois testamos a regra dos 30% (salario * 0.3). Separar cada regra em seu bloco torna o código profissional."},
+
+{n:5,pbl:false,title:"Refatoração — remover aninhamento com && e !",tags:["JS","&&","refatoração"],
+code:`// Original (aninhado)
+if (usuarioLogado) {
+  if (possuiAssinatura) {
+    console.log("Acesso liberado");
+  } else {
+    console.log("Assinatura necessária");
+  }
+} else {
+  console.log("Login necessário");
+}
+
+// Refatorado
+if (usuarioLogado && possuiAssinatura) {
+  console.log("Acesso liberado");
+} else if (usuarioLogado && !possuiAssinatura) {
+  console.log("Assinatura necessária");
+} else {
+  console.log("Login necessário");
+}`,
+ex:"O && combina duas condições em uma linha. O ! (NOT) inverte um booleano. Eliminar aninhamento facilita leitura e manutenção do código."},
+
+{n:6,pbl:false,title:"Verificador de ano bissexto",tags:["JS","%","lógica"],
+code:`let ano = 2024;
+let bissexto;
+
+if (ano % 400 === 0) {
+  bissexto = true;
+} else if (ano % 100 === 0) {
+  bissexto = false;
+} else if (ano % 4 === 0) {
+  bissexto = true;
+} else {
+  bissexto = false;
+}
+
+console.log(bissexto
+  ? \`\${ano} é bissexto\`
+  : \`\${ano} não é bissexto\`);`,
+ex:"A ordem é crucial: divisível por 400 vem primeiro (exceção da exceção). Depois 100 (não-bissexto). Por fim 4 (bissexto normal). O % retorna o resto da divisão."},
+
+{n:7,pbl:false,title:"Sistema de login simples",tags:["JS","&&","strings"],
+code:`let usuario = "admin";
+let senha = "1234";
+
+if (usuario === "admin" && senha === "1234") {
+  console.log("Acesso Total");
+} else if (usuario === "guest" && senha === "guest") {
+  console.log("Acesso Limitado");
+} else {
+  console.log("Falha na Autenticação");
+}`,
+ex:"Cada perfil exige usuário E senha com &&. O === garante que '1234' (string) difere de 1234 (número). Em produção, nunca armazene senhas em texto puro."},
+
+{n:8,pbl:false,title:"Semáforo inteligente",tags:["JS","strings"],
+code:`let cor = "Verde";
+
+if (cor === "Verde") {
+  console.log("Siga");
+} else if (cor === "Amarelo") {
+  console.log("Atenção");
+} else if (cor === "Vermelho") {
+  console.log("Pare");
+} else {
+  console.log("Semáforo com defeito");
+}`,
+ex:"Comparamos strings com ===. O else final é programação defensiva para entradas inesperadas. Este padrão é candidato ideal para switch/case."},
+
+{n:9,pbl:false,title:"Verificador de paridade e sinal",tags:["JS","&&","%"],
+code:`let numero = 8;
+
+if (numero === 0) {
+  console.log("Zero");
+} else if (numero < 0) {
+  console.log("Negativo");
+} else if (numero % 2 === 0) {
+  console.log("Positivo e Par");
+} else {
+  console.log("Positivo e Ímpar");
+}`,
+ex:"Zero merece verificação própria — não é positivo nem negativo. Depois negativos. Para os positivos, % 2 === 0 verifica paridade. O else captura os ímpares."},
+
+{n:10,pbl:true,title:"[PBL] Cálculo de frete — e-commerce VIP",tags:["PBL","booleanos","&&"],
+code:`let valorCompra = 250;
+let isVip = true;
+let frete;
+
+if (isVip && valorCompra >= 200) {
+  frete = 0;
+  console.log("Frete grátis!");
+} else if (isVip && valorCompra < 200) {
+  frete = 10;
+} else {
+  frete = 25;
+}
+
+console.log(\`Frete: R$\${frete.toFixed(2)}\`);`,
+ex:"O booleano isVip simplifica o código. VIP + alto valor = grátis. VIP + baixo valor = R$10. O else cobre todos os não-VIP com R$25."},
+
+{n:11,pbl:false,title:"Validador e classificador de triângulos",tags:["JS","&&","||"],
+code:`let a = 5, b = 5, c = 8;
+
+if (a + b > c && a + c > b && b + c > a) {
+  if (a === b && b === c) {
+    console.log("Equilátero");
+  } else if (a === b || a === c || b === c) {
+    console.log("Isósceles");
+  } else {
+    console.log("Escaleno");
+  }
+} else {
+  console.log("Não forma triângulo");
+}`,
+ex:"Primeiro validamos com 3 condições (&&): cada lado menor que a soma dos outros dois. Equilátero exige 3 lados iguais. Isósceles usa || — basta um par igual."},
+
+{n:12,pbl:false,title:"Correção de bug — = vs ===",tags:["JS","bug","==="],
+code:`// BUG: usa atribuição (=) em vez de comparação (===)
+// if (idade = 16) ← sempre verdadeiro!
+
+// CORRETO:
+let idade = 17;
+
+if (idade >= 16) {
+  console.log("Pode votar");
+} else {
+  console.log("Não pode votar");
+}`,
+ex:"= atribui; === compara. O if (idade = 16) atribui 16 — qualquer número != 0 é truthy. Corrigimos com >= 16 para incluir todos com 16 anos ou mais."},
+
+{n:13,pbl:false,title:"Conversor de notas americanas para brasileiras",tags:["JS","||","strings"],
+code:`let nota = "B";
+let conceito;
+
+if (nota === "A" || nota === "B") {
+  conceito = "Excelente";
+} else if (nota === "C") {
+  conceito = "Suficiente";
+} else if (nota === "D" || nota === "F") {
+  conceito = "Insuficiente";
+} else {
+  conceito = "Nota inválida";
+}
+
+console.log(conceito);`,
+ex:"O || (OU) agrupa notas com mesmo resultado. O else final trata entradas inválidas — boa prática em qualquer conversor."},
+
+{n:14,pbl:true,title:"[PBL] Quiz de diagnóstico de saúde",tags:["PBL","contador","booleanos"],
+code:`let temFebre = true;
+let temTosse = true;
+let temFadiga = false;
+
+let sintomas = 0;
+if (temFebre) sintomas++;
+if (temTosse) sintomas++;
+if (temFadiga) sintomas++;
+
+if (sintomas === 3) {
+  console.log("Procure um médico");
+} else if (sintomas === 2) {
+  console.log("Fique em observação");
+} else {
+  console.log("Saúde instável");
+}`,
+ex:"Contar verdadeiros com ++ evita 7 combinações de if/else. Depois comparamos só o total — escalável e fácil de ler."},
+
+{n:15,pbl:false,title:"Calculadora de IMC com classificação",tags:["JS","faixas","Math"],
+code:`let peso = 70;
+let altura = 1.75;
+let imc = peso / (altura * altura);
+let classificacao;
+
+if (imc < 18.5) {
+  classificacao = "Abaixo do peso";
+} else if (imc <= 24.9) {
+  classificacao = "Normal";
+} else if (imc <= 29.9) {
+  classificacao = "Sobrepeso";
+} else {
+  classificacao = "Obesidade";
+}
+
+console.log(\`IMC: \${imc.toFixed(1)} — \${classificacao}\`);`,
+ex:"Calculamos o IMC antes dos ifs e formatamos com .toFixed(1). Os else if já sabem que o IMC é >= ao limite anterior, então verificamos só o teto de cada faixa."},
+
+{n:16,pbl:false,title:"FizzBuzz — divisibilidade por 3 e 5",tags:["JS","&&","%"],
+code:`let numero = 15;
+
+if (numero % 3 === 0 && numero % 5 === 0) {
+  console.log("FizzBuzz");
+} else if (numero % 3 === 0) {
+  console.log("Fizz");
+} else if (numero % 5 === 0) {
+  console.log("Buzz");
+} else {
+  console.log(numero);
+}`,
+ex:"FizzBuzz deve vir primeiro — se Fizz viesse antes, 15 seria capturado sem chegar ao FizzBuzz. A ordem dos ifs define o resultado."},
+
+{n:17,pbl:false,title:"Desconto progressivo em loja",tags:["JS","aritmética"],
+code:`let valor = 350;
+let desconto;
+
+if (valor >= 500) {
+  desconto = 0.20;
+} else if (valor >= 200) {
+  desconto = 0.10;
+} else {
+  desconto = 0;
+}
+
+let final = valor * (1 - desconto);
+console.log(\`R$\${valor} → R$\${final.toFixed(2)}\`);
+console.log(\`Desconto: \${desconto * 100}%\`);`,
+ex:"Guardamos o percentual em 'desconto' e aplicamos no final: valor * (1 - desconto). Mais limpo que calcular dentro de cada if."},
+
+{n:18,pbl:false,title:"Verificador de string vazia ou só com espaços",tags:["JS","strings","trim"],
+code:`let texto = "   ";
+
+if (texto.trim() === "") {
+  console.log("Vazia");
+} else {
+  console.log("Preenchida");
+}`,
+ex:".trim() remove espaços do início e fim. Se o resultado for '' após o trim, a string estava vazia ou só tinha espaços. Essencial em validação de formulários."},
+
+{n:19,pbl:true,title:"[PBL / Gamificação] Sistema de dano de RPG",tags:["PBL","dado","==="],
+code:`let dado = 20;
+let danoBase = 15;
+let danoFinal;
+
+if (dado === 20) {
+  danoFinal = danoBase * 2;
+  console.log(\`Crítico! Dano: \${danoFinal}\`);
+} else if (dado === 1) {
+  danoFinal = 0;
+  console.log("Falha Crítica! Dano: 0");
+} else {
+  danoFinal = danoBase;
+  console.log(\`Dano Normal: \${danoFinal}\`);
+}`,
+ex:"Verificamos os extremos (20 e 1) com === primeiro. O else captura 2–19 como dano normal. Template literals (crases) tornam as mensagens mais legíveis."},
+
+{n:20,pbl:false,title:"Identificador de período do dia",tags:["JS","&&","faixas"],
+code:`let hora = 14;
+let saudacao;
+
+if (hora >= 6 && hora <= 11) {
+  saudacao = "Bom dia";
+} else if (hora >= 12 && hora <= 17) {
+  saudacao = "Boa tarde";
+} else if (hora >= 18 && hora <= 23) {
+  saudacao = "Boa noite";
+} else {
+  saudacao = "Boa madrugada";
+}
+
+console.log(saudacao);`,
+ex:"Cada faixa usa && para definir início E fim. A madrugada (0–5) fica no else pois é a única restante."}
+];
+
+function highlight(raw){
+  let s=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // comments first (protect from other replacements)
+  s=s.replace(/(\/\/[^\n]*)/g,'\x00cm\x01$1\x00\/cm\x01');
+  // template literals and strings
+  s=s.replace(/(&#96;(?:[^&#96;\\]|\\.)*&#96;|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g,'\x00str\x01$1\x00\/str\x01');
+  // keywords
+  s=s.replace(/\b(let|const|var|if|else if|else|return|function)\b/g,'\x00kw\x01$1\x00\/kw\x01');
+  // booleans
+  s=s.replace(/\b(true|false|null|undefined|NaN)\b/g,'\x00bool\x01$1\x00\/bool\x01');
+  // console built-in
+  s=s.replace(/\b(console)\b/g,'\x00cn\x01$1\x00\/cn\x01');
+  // method calls
+  s=s.replace(/\.(log|toFixed|trim|push|pop|length)\b/g,'.\x00fn\x01$1\x00\/fn\x01');
+  // numbers (standalone)
+  s=s.replace(/(?<![a-zA-Z_$])\b(\d+\.?\d*)\b(?![a-zA-Z_$])/g,'\x00num\x01$1\x00\/num\x01');
+  // operators
+  s=s.replace(/(===|!==|&&|\|\||!(?!=))/g,'\x00op\x01$1\x00\/op\x01');
+  // convert placeholders to spans
+  const map={cm:'#6272a4',str:'#f1fa8c',kw:'#ff79c6',bool:'#bd93f9',cn:'#8be9fd',fn:'#50fa7b',num:'#bd93f9',op:'#ff79c6'};
+  const styles={cm:'font-style:italic',str:'',kw:'font-weight:500',bool:'',cn:'',fn:'',num:'',op:'font-weight:600'};
+  s=s.replace(/\x00(\w+)\x01([\s\S]*?)\x00\/\1\x01/g,(m,cls,content)=>{
+    const c=map[cls]||'#f8f8f2';
+    const st=styles[cls]?`;${styles[cls]}`:'';
+    return `<span style="color:${c}${st}">${content}</span>`;
+  });
+  return s;
+}
+
+let opened=new Set();
+function toggle(id,type){
+  const el=document.getElementById(id+'-'+type);
+  const btn=document.getElementById('b-'+id+'-'+type);
+  const isOpen=el.classList.toggle('open');
+  btn.classList.toggle('on',isOpen);
+  const key=id+type;
+  isOpen?opened.add(key):opened.delete(key);
+  document.getElementById('prog').style.width=Math.round(opened.size/(qs.length*2)*100)+'%';
+  document.getElementById('prog-txt').textContent=opened.size+' / '+(qs.length*2);
+}
+
+const cont=document.getElementById('cards');
+qs.forEach(q=>{
+  const pbl=q.pbl;
+  const tagHtml=q.tags.map(t=>{
+    let c='tag ';
+    if(t==='JS')c+='js';
+    else if(t==='PBL')c+='pbl-t';
+    else if(['&&','||','%','===','lógica','refatoração','bug'].includes(t))c+='lo';
+    else c+='def';
+    return `<span class="${c}">${t}</span>`;
+  }).join('');
+  cont.insertAdjacentHTML('beforeend',`
+<div class="card">
+  <div class="card-top">
+    <div class="num-c${pbl?' pbl':''}">${pbl?'PBL':q.n}</div>
+    <div class="meta">
+      <div class="tags">${tagHtml}</div>
+      <p class="q-title">${q.title}</p>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-code" id="b-q${q.n}-code" onclick="toggle('q${q.n}','code')">
+      <i class="ti ti-code" aria-hidden="true"></i> Ver código
+    </button>
+    <button class="btn btn-ex" id="b-q${q.n}-ex" onclick="toggle('q${q.n}','ex')">
+      <i class="ti ti-bulb" aria-hidden="true"></i> Ver explicação
+    </button>
+  </div>
+  <div class="panel code-wrap" id="q${q.n}-code">
+    <div class="code-topbar">
+      <div class="mac-dots">
+        <div class="dot dr"></div>
+        <div class="dot dy"></div>
+        <div class="dot dg"></div>
+      </div>
+      <span class="lang-badge">javascript</span>
+    </div>
+    <pre>${highlight(q.code)}</pre>
+  </div>
+  <div class="panel ex-panel" id="q${q.n}-ex">
+    <p>${q.ex}</p>
+  </div>
+</div>`);
+});
+</script>
